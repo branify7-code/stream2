@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamPlay — Watch Anything. Anywhere.</title>
+<meta name="description" content="StreamPlay is an all-in-one entertainment app: 10,000+ free live channels from around the world, plus movies, series, OTT hubs and music. Install it on any device — no app store needed.">
+<meta name="theme-color" content="#0a0a0f">
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StreamPlay">
+<!-- Social -->
+<meta property="og:title" content="StreamPlay — Watch Anything. Anywhere.">
+<meta property="og:description" content="10,000+ free live channels from around the world. WATCH · EXPLORE · ENJOY.">
+<meta property="og:image" content="https://branify7-code.github.io/AnyFilm/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-card: #14141c;
+    --bg-card-2: #1a1a24;
+    --border: #26262f;
+    --text: #eceaf0;
+    --text-dim: #9a97a5;
+    --accent: #e50914;
+    --pink: #ff3d64;
+    --accent-soft: rgba(229, 9, 20, 0.14);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wm-p { color: var(--pink); }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 6vw;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .brand span { font-weight: 700; font-size: 18px; letter-spacing: 0.4px; }
+  .nav-links { display: flex; gap: 24px; align-items: center; font-size: 14px; color: var(--text-dim); }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    transition: all .2s ease; cursor: pointer; border: none;
+    font-family: inherit;
+  }
+  .btn-accent { background: linear-gradient(90deg, #e50914, #ff3d64); color: #fff; box-shadow: 0 6px 22px rgba(229,9,20,0.3); }
+  .btn-accent:hover { filter: brightness(1.12); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--pink); background: rgba(255,61,100,0.1); }
+  .btn-lg { padding: 13px 30px; font-size: 15.5px; }
+  .btn svg { width: 17px; height: 17px; }
+
+  /* Hero */
+  header {
+    padding: 90px 6vw 70px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% -10%, rgba(229,9,20,0.22), transparent),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(255,61,100,0.12), transparent);
+  }
+  header img.logo { width: 110px; height: 110px; border-radius: 24px; box-shadow: 0 20px 60px rgba(229,9,20,0.35); }
+  .kicker { color: var(--pink); font-weight: 700; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; margin: 26px 0 6px; }
+  header h1 { font-size: clamp(40px, 6.5vw, 66px); font-weight: 800; letter-spacing: -1px; }
+  header h1 .grad { background: linear-gradient(90deg, #fff, #ff5b76); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header p.tagline { font-size: clamp(16px, 2.2vw, 20px); color: var(--text-dim); max-width: 760px; margin: 14px auto 30px; }
+  header p.tagline b { color: var(--text); }
+  .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+  .badge {
+    font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text-dim);
+  }
+  .badge b { color: var(--text); }
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* Sections */
+  section { padding: 70px 6vw; }
+  .section-title { text-align: center; margin-bottom: 46px; }
+  .section-title .kicker { margin: 0 0 8px; }
+  .section-title h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.5px; }
+  .section-title p { color: var(--text-dim); max-width: 640px; margin: 10px auto 0; font-size: 15px; }
+
+  /* Screenshots */
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 26px; max-width: 1200px; margin: 0 auto; }
+  .shot {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px;
+    padding: 10px; transition: transform .25s ease, border-color .25s ease;
+  }
+  .shot:hover { transform: translateY(-6px); border-color: #3a3a46; }
+  .shot .frame { border-radius: 14px; overflow: hidden; background: #000; }
+  .shot img { width: 100%; display: block; aspect-ratio: 9/19.5; object-fit: cover; }
+  .shot.wide { grid-column: 1 / -1; max-width: 760px; margin: 0 auto; }
+  .shot.wide img { aspect-ratio: 16/9; }
+  .shot figcaption { text-align: center; font-size: 13px; color: var(--text-dim); padding: 12px 4px 6px; font-weight: 600; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px; transition: border-color .2s ease;
+  }
+  .card:hover { border-color: rgba(255,61,100,0.55); }
+  .card .icon {
+    width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); margin-bottom: 16px;
+  }
+  .card .icon svg { width: 24px; height: 24px; stroke: var(--pink); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--text-dim); }
+  .card ul { list-style: none; margin-top: 12px; }
+  .card li { font-size: 13.5px; color: var(--text-dim); padding-left: 16px; position: relative; margin-bottom: 6px; }
+  .card li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+
+  /* Tech stack */
+  .stack { max-width: 860px; margin: 0 auto; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+  .stack .row { display: grid; grid-template-columns: 220px 1fr; }
+  .stack .row + .row { border-top: 1px solid var(--border); }
+  .stack .row div { padding: 15px 22px; font-size: 14.5px; }
+  .stack .row div:first-child { background: var(--bg-card-2); font-weight: 700; color: var(--text); border-right: 1px solid var(--border); }
+  .stack .row div:last-child { color: var(--text-dim); }
+
+  /* Install section (footer) */
+  .install-box {
+    max-width: 860px; margin: 0 auto; padding: 44px 40px;
+    display: flex; gap: 30px; align-items: flex-start;
+    background: linear-gradient(135deg, rgba(229,9,20,0.16), rgba(255,61,100,0.05));
+    border: 1px solid rgba(255,61,100,0.4); border-radius: 24px;
+  }
+  .install-box .big-icon {
+    flex: 0 0 auto; width: 84px; height: 84px; border-radius: 20px;
+    box-shadow: 0 14px 40px rgba(229,9,20,0.35);
+  }
+  .install-box h3 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  .install-box p { color: var(--text-dim); font-size: 15px; }
+  .install-hints { margin-top: 12px; font-size: 13px; color: var(--text-dim); }
+  .install-hints b { color: var(--text); }
+  .install-box .cta { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .install-credit { margin-top: 16px; font-size: 12.5px; color: var(--text-dim); opacity: 0.8; }
+  @media (max-width: 640px) { .install-box { flex-direction: column; align-items: center; text-align: center; } }
+
+  /* Repo strip */
+  .repo-strip {
+    margin: 70px 6vw 0; padding: 40px; text-align: center;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px;
+    max-width: 1200px; margin-left: auto; margin-right: auto; width: calc(100% - 12vw);
+  }
+  .repo-strip h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .repo-strip p { color: var(--text-dim); font-size: 14.5px; margin-bottom: 20px; }
+  .repo-strip code { background: var(--bg); border: 1px solid var(--border); padding: 10px 18px; border-radius: 10px; font-size: 13.5px; display: inline-block; color: #ffb3b8; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin-bottom: 22px; }
+  .repo-strip .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  footer { border-top: 1px solid var(--border); padding: 34px 6vw; text-align: center; color: var(--text-dim); font-size: 13.5px; margin-top: 80px; }
+  footer a { color: var(--text); font-weight: 600; }
+  footer a:hover { color: var(--pink); }
+  .foot-muted { margin-top: 8px; font-size: 12.5px; opacity: 0.75; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(4,4,8,0.7); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  .modal {
+    background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 20px;
+    max-width: 560px; width: 100%; padding: 30px; position: relative;
+    max-height: 85vh; overflow: auto;
+  }
+  .modal h3 { font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+  .modal .sub { color: var(--text-dim); font-size: 14px; margin-bottom: 18px; }
+  .modal-x {
+    position: absolute; top: 14px; right: 16px; background: none; border: none;
+    color: var(--text-dim); font-size: 26px; cursor: pointer; line-height: 1;
+  }
+  .modal-x:hover { color: var(--text); }
+  .modal .tab { margin-top: 14px; }
+  .modal .tab h4 { font-size: 15px; margin-bottom: 8px; color: var(--pink); }
+  .modal .tab ol { padding-left: 22px; color: var(--text-dim); font-size: 14px; }
+  .modal .tab li { margin-bottom: 6px; }
+  .modal .tab.dim { display: none; }
+  .modal .tab.active { display: block; }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--bg-card-2); border: 1px solid var(--pink); color: var(--text);
+    padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    opacity: 0; transition: all .3s ease; z-index: 120; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 700px) {
+    .nav-links .nav-text { display: none; }
+    .stack .row { grid-template-columns: 1fr; }
+    .stack .row div:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top">
+    <img src="logo.png" alt="StreamPlay logo">
+    <span>Stream<span class="wm-p">Play</span></span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-text" href="#screens">Screens</a>
+    <a class="nav-text" href="#features">Features</a>
+    <a class="nav-text" href="#stack">Tech Stack</a>
+    <button class="btn btn-accent js-install">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 21h16"/></svg>
+      Install App
+    </button>
+  </div>
+</nav>
+
+<header id="top">
+  <img class="logo" src="logo.png" alt="StreamPlay logo">
+  <div class="kicker">Watch · Explore · Enjoy</div>
+  <h1>Stream<span class="grad">Play</span></h1>
+  <p class="tagline"><b>10,000+ free live channels</b> from around the world — plus movies, series, OTT hubs and music, unified in one silky, ad-free experience on Android.</p>
+  <div class="badges">
+    <span class="badge"><b>Free</b> Live TV</span>
+    <span class="badge"><b>10,000+</b> Channels</span>
+    <span class="badge"><b>Kotlin 2.0</b> Android</span>
+    <span class="badge"><b>PWA</b> Installable</span>
+    <span class="badge"><b>MIT</b> License</span>
+  </div>
+  <div class="hero-actions">
+    <button class="btn btn-accent btn-lg js-install">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 21h16"/></svg>
+      Install Our App
+    </button>
+    <a class="btn btn-ghost btn-lg" href="https://github.com/branify7-code/AnyFilm" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+</header>
+
+<section id="screens">
+  <div class="section-title">
+    <div class="kicker">App Screens</div>
+    <h2>Built for the big screen feel</h2>
+    <p>A cinematic dark interface, optimized for OLED, with gesture-first playback controls.</p>
+  </div>
+  <div class="shots">
+    <figure class="shot">
+      <div class="frame"><img src="screenshots/home-screen.png" alt="Home screen" loading="lazy"></div>
+      <figcaption>Home — personalized rows &amp; categories</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="screenshots/search-screen.png" alt="Search screen" loading="lazy"></div>
+      <figcaption>Search — multi-provider results</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="screenshots/livetv-screen.png" alt="Live TV screen" loading="lazy"></div>
+      <figcaption>Live TV — 10,000+ free channels</figcaption>
+    </figure>
+    <figure class="shot wide">
+      <div class="frame"><img src="screenshots/player-screen.png" alt="Video player screen" loading="lazy"></div>
+      <figcaption>Player — gestures, multi-audio dubs &amp; canvas subtitles</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-title">
+    <div class="kicker">Key Features</div>
+    <h2>One app, every screen</h2>
+  </div>
+  <div class="features">
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+      <h3>Multi-Source Providers</h3>
+      <p>Toggle between providers with zero configuration, plus region-tailored catalogues.</p>
+      <ul>
+        <li>MovieBox, Castle, AniFam switching</li>
+        <li>Regional support: IN, US, UK, ID &amp; more</li>
+        <li>On-device proxy micro-engine</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
+      <h3>Unified OTT Hub</h3>
+      <p>Browse trending titles curated across every major platform in one explorer.</p>
+      <ul>
+        <li>Netflix, Prime Video, Disney+, Apple TV+</li>
+        <li>HBO Max, Crunchyroll, MX Player, PikaShow</li>
+        <li>Customizable &amp; reorderable genre rows</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></div>
+      <h3>Free Live TV &amp; Sports</h3>
+      <p>10,000+ high-availability channels and low-latency live streams with schedules.</p>
+      <ul>
+        <li>Sports, Movies, News, Kids, Music, Docs</li>
+        <li>Powered by iptv-org &amp; Free-TV open catalogs</li>
+        <li>Football, cricket &amp; basketball live hub</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+      <h3>Advanced Media3 Player</h3>
+      <p>Gesture-driven playback engine built on AndroidX Media3 ExoPlayer.</p>
+      <ul>
+        <li>Swipe brightness / volume / precision seek</li>
+        <li>360p to 4K UHD, multi-audio dubs</li>
+        <li>Canvas subtitles, Cast &amp; PiP support</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M4 19h16"/></svg></div>
+      <h3>Segmented Download Engine</h3>
+      <p>Parallel, multi-threaded downloads for a full offline library.</p>
+      <ul>
+        <li>1–10 simultaneous downloads</li>
+        <li>Up to 32 chunked connections per file</li>
+        <li>Background progress, pause / resume</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.4.7-4.7 4.3 1.3 6.4L12 16.9 6.4 20l1.3-6.4L3 9.3l6.4-.7z"/></svg></div>
+      <h3>Design &amp; Personalization</h3>
+      <p>Deep OLED dark theme with accents and millisecond-accurate history.</p>
+      <ul>
+        <li>Cinematic Red, Obsidian, Amber, Emerald</li>
+        <li>Watchlist &amp; Room-based resume</li>
+        <li>Music hub with lyrics</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="section-title">
+    <div class="kicker">Under the Hood</div>
+    <h2>Technology stack</h2>
+  </div>
+  <div class="stack">
+    <div class="row"><div>Android App</div><div>100% Kotlin, Jetpack Compose, Material 3, MVVM + Coroutines &amp; Flow</div></div>
+    <div class="row"><div>Media &amp; Playback</div><div>AndroidX Media3 ExoPlayer, Canvas subtitle engine, Picture-in-Picture</div></div>
+    <div class="row"><div>Networking</div><div>Retrofit 2, OkHttp 4, in-app HTTP proxy, custom DoH DNS, iptv-org &amp; Free-TV catalogs</div></div>
+    <div class="row"><div>Persistence</div><div>AndroidX Room Database, Preferences DataStore</div></div>
+    <div class="row"><div>Web App (PWA)</div><div>Installable on Android, iOS and desktop — service worker, offline shell, home-screen icon</div></div>
+    <div class="row"><div>Security</div><div>R8 minification, resource shrinking, runtime integrity checks</div></div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="install-box">
+    <img class="big-icon" src="icons/icon-192.png" alt="StreamPlay app icon">
+    <div>
+      <h3>Install Our App</h3>
+      <p>Add StreamPlay to your home screen — launches full-screen like a native app, works offline, no app store required.</p>
+      <div class="install-hints"><b>Android:</b> Chrome / Edge &nbsp;&nbsp;·&nbsp;&nbsp; <b>iPhone / iPad:</b> Safari &nbsp;&nbsp;·&nbsp;&nbsp; <b>Desktop:</b> Chrome / Edge</div>
+      <div class="cta">
+        <button class="btn btn-accent btn-lg js-install">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 21h16"/></svg>
+          Install StreamPlay
+        </button>
+        <a class="btn btn-ghost" href="https://github.com/branify7-code/AnyFilm" target="_blank" rel="noopener">Get the Android APK source</a>
+      </div>
+      <p class="install-credit">Live channel catalogs powered by the iptv-org &amp; Free-TV open catalogs.</p>
+    </div>
+  </div>
+</section>
+
+<div class="repo-strip">
+  <h3>Open-source on GitHub</h3>
+  <p>The full Android source, with complete commit history, lives in the public repository.</p>
+  <code>git clone https://github.com/branify7-code/AnyFilm.git</code>
+  <div class="actions">
+    <a class="btn btn-accent" href="https://github.com/branify7-code/AnyFilm" target="_blank" rel="noopener">Open branify7-code/AnyFilm</a>
+    <a class="btn btn-ghost" href="https://github.com/solo12345689/AnyFilm" target="_blank" rel="noopener">Upstream project</a>
+  </div>
+</div>
+
+<footer>
+  <div><a href="https://github.com/branify7-code/AnyFilm" target="_blank" rel="noopener">branify7-code/AnyFilm</a> — mirrored from <a href="https://github.com/solo12345689/AnyFilm" target="_blank" rel="noopener">solo12345689/AnyFilm</a></div>
+  <div class="foot-muted">Released under the MIT License. Original work credited to solo12345689. StreamPlay is a PWA — installable directly from this page; the Android app is built with Gradle (API 36).</div>
+</footer>
+
+<!-- Install instructions modal -->
+<div class="modal-backdrop" id="installModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button class="modal-x" id="modalClose" aria-label="Close">&times;</button>
+    <h3 id="installTitle">Install StreamPlay</h3>
+    <p class="sub">Add the app to your home screen in a few taps.</p>
+    <div class="tab" data-tab="android">
+      <h4>Android — Chrome / Edge / Samsung Internet</h4>
+      <ol>
+        <li>Tap the <b>three-dot menu</b> at the top right.</li>
+        <li>Choose <b>Install app</b> (or <b>Add to Home screen</b>).</li>
+        <li>Confirm — StreamPlay appears on your home screen.</li>
+      </ol>
+    </div>
+    <div class="tab" data-tab="ios">
+      <h4>iPhone / iPad — Safari</h4>
+      <ol>
+        <li>Tap the <b>Share</b> button (square with arrow).</li>
+        <li>Scroll down and choose <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b> — done.</li>
+      </ol>
+    </div>
+    <div class="tab" data-tab="desktop">
+      <h4>Desktop — Chrome / Edge</h4>
+      <ol>
+        <li>Click the <b>install icon</b> at the right end of the address bar, or</li>
+        <li>open the <b>three-dot menu</b> and choose <b>Install StreamPlay</b>.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div id="toast">StreamPlay installed</div>
+
+<script>
+  // ---- PWA install flow ----
+  let deferredPrompt = null;
+  const modal = document.getElementById('installModal');
+  const toast = document.getElementById('toast');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    showToast('StreamPlay installed');
+    closeModal();
+  });
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  function platform() {
+    const ua = navigator.userAgent || '';
+    const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS) return 'ios';
+    if (/android/i.test(ua)) return 'android';
+    return 'desktop';
+  }
+
+  function highlightTab() {
+    const p = platform();
+    document.querySelectorAll('.modal .tab').forEach((t) => {
+      t.classList.toggle('active', t.dataset.tab === p);
+    });
+  }
+
+  function openModal() {
+    highlightTab();
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  async function installClick() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('Installing StreamPlay…');
+        deferredPrompt = null;
+      }
+      return;
+    }
+    openModal();
+  }
+
+  document.querySelectorAll('.js-install').forEach((b) => b.addEventListener('click', installClick));
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // ---- Service worker ----
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+
+</body>
+</html>

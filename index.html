@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamPlay — Watch Free Movies, Series &amp; Live TV</title>
+<meta name="description" content="Stream and watch free movies, classic drama & series, animation and 10,000+ live TV channels — all legally free, powered by open catalogs. No account needed.">
+<meta name="theme-color" content="#0b0b12">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StreamPlay">
+<meta property="og:title" content="StreamPlay — Watch Free Movies, Series & Live TV">
+<meta property="og:description" content="Click and watch: free movies, classic series, animation and 10,000+ live channels. WATCH · EXPLORE · ENJOY.">
+<meta property="og:image" content="https://branify7-code.github.io/AnyFilm/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#/">
+    <img src="logo.png" alt="StreamPlay">
+    <span>Stream<span class="wm-p">Play</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a data-nav="home" href="#/">Home</a>
+    <a data-nav="movies" href="#/movies">Movies</a>
+    <a data-nav="live" href="#/live">Live TV</a>
+    <a data-nav="bollywood" href="#/bollywood">Bollywood</a>
+    <a data-nav="series" href="#/series">Series</a>
+    <a data-nav="animation" href="#/animation">Animation</a>
+    <a data-nav="midnight" href="#/midnight">Midnight</a>
+  </div>
+  <div class="nav-right">
+    <form class="search-box" id="searchForm">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search movies…" autocomplete="off" aria-label="Search">
+    </form>
+    <button class="btn btn-accent js-install" id="navInstall">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 21h16"/></svg>
+      <span class="nav-install-txt">Install App</span>
+    </button>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<section class="block wrap" id="install">
+  <div class="install-box">
+    <img class="big-icon" src="icons/icon-192.png" alt="StreamPlay app icon">
+    <div>
+      <h3>Install Our App</h3>
+      <p>Add StreamPlay to your home screen — launches full-screen like a native app, works offline, no app store required.</p>
+      <div class="install-hints"><b>Android:</b> Chrome / Edge &nbsp;&nbsp;·&nbsp;&nbsp; <b>iPhone / iPad:</b> Safari &nbsp;&nbsp;·&nbsp;&nbsp; <b>Desktop:</b> Chrome / Edge</div>
+      <div class="cta">
+        <button class="btn btn-accent btn-lg js-install">Install StreamPlay</button>
+        <a class="btn btn-ghost" href="https://github.com/branify7-code/AnyFilm" target="_blank" rel="noopener">Android APK source</a>
+      </div>
+      <p class="install-credit">Live channels powered by the iptv-org &amp; Free-TV open catalogs · Movies &amp; series from the Archive.org public collections.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><a href="#/">StreamPlay</a> · WATCH — EXPLORE — ENJOY · <a href="showcase.html">About the project</a></div>
+  <div class="foot-muted">
+    All content is legally free to stream: movies and classic series are public-domain works from
+    <a href="https://archive.org" target="_blank" rel="noopener">Archive.org</a>; live channels come from the open
+    <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> and
+    <a href="https://github.com/Free-TV/IPTV" target="_blank" rel="noopener">Free-TV</a> catalogs.
+    StreamPlay does not host content. Android app mirrored from
+    <a href="https://github.com/solo12345689/AnyFilm" target="_blank" rel="noopener">solo12345689/AnyFilm</a> (MIT License).
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="installModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button class="modal-x" id="modalClose" aria-label="Close">&times;</button>
+    <h3 id="installTitle">Install StreamPlay</h3>
+    <p class="sub">Add the app to your home screen in a few taps.</p>
+    <div class="tab" data-tab="android">
+      <h4>Android — Chrome / Edge / Samsung Internet</h4>
+      <ol>
+        <li>Tap the <b>three-dot menu</b> at the top right.</li>
+        <li>Choose <b>Install app</b> (or <b>Add to Home screen</b>).</li>
+        <li>Confirm — StreamPlay appears on your home screen.</li>
+      </ol>
+    </div>
+    <div class="tab" data-tab="ios">
+      <h4>iPhone / iPad — Safari</h4>
+      <ol>
+        <li>Tap the <b>Share</b> button (square with arrow).</li>
+        <li>Scroll down and choose <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b> — done.</li>
+      </ol>
+    </div>
+    <div class="tab" data-tab="desktop">
+      <h4>Desktop — Chrome / Edge</h4>
+      <ol>
+        <li>Click the <b>install icon</b> at the right end of the address bar, or</li>
+        <li>open the <b>three-dot menu</b> and choose <b>Install StreamPlay</b>.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Installed</div>
+
+<script src="vendor/hls.min.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
